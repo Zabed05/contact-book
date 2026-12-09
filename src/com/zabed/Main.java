@@ -2,6 +2,7 @@ package com.zabed;
 
 import com.zabed.model.Contact;
 import com.zabed.service.ContactService;
+import com.zabed.util.InputValidator;
 import com.zabed.file.FileManager;
 
 import java.util.Scanner;
@@ -37,11 +38,25 @@ public class Main {
                 case 1: 
                     System.out.println("Enter Name: ");
                     String name = sc.nextLine();
+                    if(!InputValidator.isValidName(name)){
+                        System.out.println("Invalid name!");
+                        break;
+                    }
+
                     System.out.println("Enter Phone number: ");
                     String phone = sc.nextLine();
+                    if(!InputValidator.isValidPhone(phone)){
+                        System.out.println("phone must contain exactly 10 digits(0-9)");
+                        break;
+                    }
+
                     System.out.println("Enter Email: ");
                     String email = sc.nextLine();
-
+                    if(!InputValidator.isValidEmail(email)){
+                        System.out.println("Invalid email!");
+                        break;
+                    }
+                    
                     Contact contact = new Contact(name, phone, email);
                     service.addContact(contact);
                     break;
