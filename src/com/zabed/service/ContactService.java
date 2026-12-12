@@ -1,13 +1,22 @@
 package com.zabed.service;
 
 import java.util.ArrayList;
+
+import com.zabed.exception.DuplicateContactException;
 import com.zabed.model.Contact;
 
 public class ContactService {
     private ArrayList<Contact> contacts = new ArrayList<>();
 
     // Add Contact
-    public void addContact(Contact contact){
+    public void addContact(Contact contact) throws DuplicateContactException{
+
+        for(Contact existingContact : contacts){
+            if(existingContact.getPhoneNumber().equals(contact.getPhoneNumber())){
+                throw new DuplicateContactException(
+                    "Contact with this phone number already exists!");
+            }
+        }
         contacts.add(contact);
         System.out.println("Contact added successful");
     }

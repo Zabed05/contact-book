@@ -3,6 +3,7 @@ package com.zabed;
 import com.zabed.model.Contact;
 import com.zabed.service.ContactService;
 import com.zabed.util.InputValidator;
+import com.zabed.exception.DuplicateContactException;
 import com.zabed.file.FileManager;
 
 import java.util.Scanner;
@@ -57,8 +58,13 @@ public class Main {
                         break;
                     }
                     
-                    Contact contact = new Contact(name, phone, email);
-                    service.addContact(contact);
+                    try {
+                        Contact contact = new Contact(name, phone, email);
+                        service.addContact(contact);
+                    } 
+                    catch(DuplicateContactException e) {
+                        System.out.println("Error: " + e.getMessage());
+                    }
                     break;
 
                 case 2: 
